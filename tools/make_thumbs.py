@@ -38,11 +38,11 @@ def find_cards(html):
             href = pm.group(1) if pm else None
         else:
             href = re.match(r'<a href="([^"]+)"', head[a:]).group(1)
-        if not href or href == '#' or not href.split('?')[0].endswith('.html'):
+        if not href or href == '#' or not href.split('#')[0].split('?')[0].endswith('.html'):
             continue
         gm = list(re.finditer(r'data-grade="([^"]+)"', head))
         grade = gm[-1].group(1) if gm else ''
-        yield m, href.split('?')[0], grade
+        yield m, href.split('#')[0].split('?')[0], grade
 
 
 def emoji_of(inner):

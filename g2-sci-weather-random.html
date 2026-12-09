@@ -1,0 +1,503 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>西新宿中2年_理科_天気とその変化_ランダム演習</title>
+<style>
+@page { size: A4; margin: 16mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif; color:#111; line-height:1.7; font-size:11.5pt; margin:0; background:#f2f2f2; }
+.sheet { background:#fff; max-width: 190mm; margin: 12px auto; padding: 14mm 12mm; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+@media print { body{background:#fff;} .sheet{ box-shadow:none; margin:0; padding:0; max-width:none; } .nop{display:none !important;} .pb{ page-break-before: always; } }
+h1 { text-align:center; font-size:16pt; margin:0 0 4px; letter-spacing:.05em; }
+.sub { text-align:center; font-size:10.5pt; color:#444; margin-bottom:10px; }
+.namebox { border:1px solid #333; padding:6px 10px; display:flex; gap:24px; justify-content:flex-end; margin: 6px 0 14px; font-size:11pt; }
+.rules { border:1px solid #333; padding:8px 12px; font-size:10pt; margin-bottom:14px; }
+.q { margin: 18px 0 10px; }
+.qh { display:flex; align-items:flex-start; gap:8px; }
+.num { display:inline-block; border:1.5px solid #222; min-width:24px; text-align:center; font-weight:bold; line-height:1.4; padding:1px 4px; flex-shrink:0; }
+.pts { float:right; font-size:10pt; color:#333; }
+.inst { flex:1; }
+ol.items { list-style:none; padding-left: 1.5em; margin:6px 0; }
+ol.items li { margin: 5px 0; }
+.box { border:1px solid #222; padding:10px 14px; margin: 8px 0; }
+.note { font-size:9.5pt; color:#333; margin-top:6px; }
+.ans { background:#fbfbfb; }
+.ans h2 { font-size:13pt; border-left:5px solid #222; padding-left:8px; margin:20px 0 6px; }
+.ans .a { margin:4px 0 4px 1em; }
+.ans .k, .sa .k { color:#000; font-weight:bold; text-decoration: underline; }
+.ans .ex { font-size:10pt; color:#333; margin-left:1em; }
+.box, .unit { break-inside: avoid; page-break-inside: avoid; }
+.unit { margin-bottom: 6px; }
+.memo { border:2px solid #222; padding:10px 14px; margin:10px 0 16px; font-size:10.5pt; }
+.memo b { display:block; margin-bottom:4px; }
+.u { text-decoration: underline; }
+.choices { margin-left:1.5em; font-size:11pt; }
+.wl { border:1px solid #222; min-height:22mm; margin:6px 0 6px 1.2em; width:92%; }
+/* この教材用 */
+ol.items > li.unit { margin: 0 0 12px; break-inside: avoid; page-break-inside: avoid; }
+.qt { padding-left: 2.4em; text-indent: -2.4em; }
+.aline { display:block; margin: 4px 0 0 auto; width: 62mm; border-bottom: 1px solid #222; height: 7mm; position:relative; }
+.aline.w2 { width: 100mm; }
+.ch1 { display:block; padding-left:1.6em; text-indent:-1.6em; margin:1px 0; }
+.fig { margin: 6px 0 2px 2.4em; }
+.fig svg { display:block; }
+table.dt { border-collapse:collapse; font-size:10pt; margin:6px 0 4px 2.4em; }
+table.dt th, table.dt td { border:1px solid #444; padding:2px 7px; text-align:center; }
+table.dt th { font-weight:normal; background:#fff; }
+.sbtn { font-size:9pt; padding:1px 8px; border:1px solid #444; background:#fff; cursor:pointer; margin-left:2.4em; }
+.sa { display:none; margin: 4px 0 0 2.4em; padding:4px 10px; border:1px dashed #666; font-size:10pt; background:#fff; }
+.sa.show { display:block; }
+.measuring .nop { display:none !important; }
+.blankpage { display:none; }
+@media print { .blankpage.on { display:block; page-break-before: always; text-align:center; padding-top:120mm; font-size:9pt; color:#666; } }
+/* 操作パネル（印刷しない） */
+#panel { max-width:190mm; margin: 52px auto 0; background:#fff; border:1.5px solid #222; padding:10px 14px; font-size:10.5pt; }
+#panel label { margin-right: 14px; white-space:nowrap; }
+#panel button { padding:5px 12px; border:1.5px solid #222; background:#fff; cursor:pointer; font-size:10.5pt; }
+#panel button.lv { min-width: 8em; }
+#panel button.lv.on { background:#222; color:#fff; }
+#panel input[type=number] { width: 6em; }
+#panel .row { margin: 5px 0; }
+#panel .info { font-size:9.5pt; color:#444; }
+</style>
+</head>
+<body>
+
+<div id="panel" class="nop">
+  <div class="row"><b>天気とその変化　ランダム演習</b>　レベルを選んで「別の問題にする」を押すたびに、問題が入れかわります。</div>
+  <div class="row">レベル：
+    <button class="lv on" data-lv="1" onclick="setLv(1)">基礎</button>
+    <button class="lv" data-lv="2" onclick="setLv(2)">標準</button>
+    <button class="lv" data-lv="3" onclick="setLv(3)">応用</button>
+    <span class="info" id="lvInfo"></span>
+  </div>
+  <div class="row">範囲：
+    <label><input type="checkbox" class="chk" value="1" checked> 第1章 気象の観測</label>
+    <label><input type="checkbox" class="chk" value="2" checked> 第2章 雲のでき方と前線</label>
+    <label><input type="checkbox" class="chk" value="3" checked> 第3章 大気の動きと日本の天気</label>
+  </div>
+  <div class="row">
+    <label>問題数
+      <select id="optN"><option>5</option><option>8</option><option selected>10</option><option>12</option><option>15</option><option>20</option><option>25</option></select></label>
+    <button onclick="newSet()">別の問題にする</button>
+    　<label>セット番号 <input type="number" id="optSeed" min="1" max="99999"></label>
+    <button onclick="makeFromSeed()">この番号で作る</button>
+  </div>
+  <div class="row">
+    <button onclick="showAll(true)">画面で答えを全部見る</button>
+    <button onclick="showAll(false)">答えをかくす</button>
+    <span class="info" id="pageInfo"></span>
+  </div>
+</div>
+
+<div class="sheet" id="sheet1">
+  <h1 id="ttl">第2学年 理科　天気とその変化　ランダム演習</h1>
+  <div class="sub" id="subLine"></div>
+  <div class="namebox"><span>2年　　組　　番</span><span>名前　　　　　　　　　　　</span><span id="scoreBox">／100点</span></div>
+  <div class="rules" id="rules"></div>
+  <div id="qArea"></div>
+</div>
+
+<div class="blankpage" id="blankPage">（このページは白紙です）</div>
+
+<div class="sheet ans pb" id="sheet2">
+  <h1>解答・解説</h1>
+  <div class="sub" id="subLine2"></div>
+  <div class="memo" id="memo"></div>
+  <div id="aArea"></div>
+</div>
+
+<script>
+/* ===== 乱数（セット番号で同じ問題を再現できる） ===== */
+var rnd;
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function ri(a,b){ return a+Math.floor(rnd()*(b-a+1)); }
+function pick(arr){ return arr[Math.floor(rnd()*arr.length)]; }
+function shuffle(arr){ for(var i=arr.length-1;i>0;i--){ var j=Math.floor(rnd()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; } return arr; }
+var LAB=['ア','イ','ウ','エ','オ','カ'];
+function U(s){ return '<span class="u">'+s+'</span>'; }
+
+/* ===== 飽和水蒸気量（g/m³） ===== */
+var SAT={0:4.8,1:5.2,2:5.6,3:5.9,4:6.4,5:6.8,6:7.3,7:7.8,8:8.3,9:8.8,10:9.4,11:10.0,12:10.7,13:11.4,14:12.1,15:12.8,16:13.6,17:14.5,18:15.4,19:16.3,20:17.3,21:18.3,22:19.4,23:20.6,24:21.8,25:23.1,26:24.4,27:25.8,28:27.2,29:28.8,30:30.4};
+function f1(x){ return (Math.round(x*10)/10).toFixed(1); }
+function satTable(temps){
+  temps = temps.slice().sort(function(a,b){return b-a;});
+  var h='<table class="dt"><tr><th>気温〔℃〕</th>'; temps.forEach(function(t){ h+='<td>'+t+'</td>'; });
+  h+='</tr><tr><th>飽和水蒸気量〔g/m³〕</th>'; temps.forEach(function(t){ h+='<td>'+SAT[t].toFixed(1)+'</td>'; });
+  return h+'</tr></table>';
+}
+function uniq(a){ return a.filter(function(v,i){ return a.indexOf(v)===i; }); }
+
+/* ===== 図（SVG） ===== */
+var DIR16=['北','北北東','北東','東北東','東','東南東','南東','南南東','南','南南西','南西','西南西','西','西北西','北西','北北西'];
+function wsym(w, dir, force, wmm){
+  var cx=50, cy=50, r=8, s='';
+  if (dir!==null){
+    var th=dir*22.5*Math.PI/180, ux=Math.sin(th), uy=-Math.cos(th), nx=-uy, ny=ux, L=36;
+    var x1=cx+ux*r, y1=cy+uy*r, x2=cx+ux*(r+L), y2=cy+uy*(r+L);
+    s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="#000" stroke-width="1.6"/>';
+    for (var k=0;k<force;k++){
+      var bx=x2-ux*5*k, by=y2-uy*5*k;
+      var vx=(0.5*ux+0.866*nx)*10, vy=(0.5*uy+0.866*ny)*10;
+      s+='<line x1="'+bx+'" y1="'+by+'" x2="'+(bx+vx)+'" y2="'+(by+vy)+'" stroke="#000" stroke-width="1.6"/>';
+    }
+  }
+  var fill = (w==='雨')?'#000':'#fff';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'" stroke="#000" stroke-width="1.6"/>';
+  if (w==='晴れ') s+='<line x1="'+cx+'" y1="'+(cy-r)+'" x2="'+cx+'" y2="'+(cy+r)+'" stroke="#000" stroke-width="1.6"/>';
+  if (w==='くもり') s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*0.5)+'" fill="none" stroke="#000" stroke-width="1.6"/>';
+  if (w==='雪'){ var d=r*0.7; s+='<line x1="'+(cx-d)+'" y1="'+(cy-d)+'" x2="'+(cx+d)+'" y2="'+(cy+d)+'" stroke="#000" stroke-width="1.6"/><line x1="'+(cx-d)+'" y1="'+(cy+d)+'" x2="'+(cx+d)+'" y2="'+(cy-d)+'" stroke="#000" stroke-width="1.6"/>'; }
+  return '<svg viewBox="0 0 100 100" style="width:'+(wmm||28)+'mm;height:'+(wmm||28)+'mm">'+s+(dir!==null?'<text x="50" y="9" font-size="8" text-anchor="middle">北</text>':'')+'</svg>';
+}
+function compass16(){
+  var s='';
+  for (var i=0;i<16;i++){ var th=i*22.5*Math.PI/180; s+='<line x1="50" y1="50" x2="'+(50+Math.sin(th)*42)+'" y2="'+(50-Math.cos(th)*42)+'" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>'; }
+  return '<svg viewBox="0 0 100 100" style="width:40mm;height:40mm"><circle cx="50" cy="50" r="1.2" fill="#000"/>'+s+'<text x="50" y="6" font-size="7" text-anchor="middle">北</text></svg>';
+}
+/* 前線の線と記号 */
+function frontSvg(pts, kind, sgn){
+  var s='<polyline points="'+pts.map(function(p){return p.join(',');}).join(' ')+'" fill="none" stroke="#000" stroke-width="2"/>';
+  var idx=0;
+  for (var i=0;i<pts.length-1;i++){
+    var ax=pts[i][0], ay=pts[i][1], bx=pts[i+1][0], by=pts[i+1][1];
+    var len=Math.hypot(bx-ax,by-ay), dx=(bx-ax)/len, dy=(by-ay)/len, nx=-dy, ny=dx;
+    for (var t=10; t<len-6; t+=17){
+      var px=ax+dx*t, py=ay+dy*t, shape, side=sgn;
+      if (kind==='cold') shape='tri';
+      else if (kind==='warm') shape='semi';
+      else if (kind==='occ') shape=(idx%2===0)?'tri':'semi';
+      else { shape=(idx%2===0)?'tri':'semi'; side=(idx%2===0)?sgn:-sgn; }
+      if (shape==='tri'){
+        s+='<polygon points="'+(px-dx*5)+','+(py-dy*5)+' '+(px+dx*5)+','+(py+dy*5)+' '+(px+nx*side*7)+','+(py+ny*side*7)+'" fill="#000"/>';
+      } else {
+        var q=[]; for (var k=0;k<=8;k++){ var a=Math.PI*k/8; q.push((px-dx*5*Math.cos(a)+nx*side*5*Math.sin(a))+','+(py-dy*5*Math.cos(a)+ny*side*5*Math.sin(a))); }
+        s+='<polygon points="'+q.join(' ')+'" fill="#000"/>';
+      }
+      idx++;
+    }
+  }
+  return s;
+}
+function frontSymbolSvg(kind){
+  return '<svg viewBox="0 0 200 40" style="width:60mm;height:12mm">'+frontSvg([[10,26],[190,26]], kind, -1)+'</svg>';
+}
+function lowFig(){
+  var s='<svg viewBox="0 -14 260 204" style="width:78mm;height:61mm">';
+  [[42,30],[78,56],[114,82]].forEach(function(e){ s+='<ellipse cx="122" cy="72" rx="'+e[0]+'" ry="'+e[1]+'" fill="none" stroke="#000" stroke-width="0.8"/>'; });
+  s+='<rect x="111" y="61" width="22" height="20" fill="#fff"/><text x="122" y="77" font-size="14" text-anchor="middle">低</text>';
+  s+=frontSvg([[122,80],[98,118],[74,166]], 'cold', -1);
+  s+=frontSvg([[130,78],[170,102],[214,126]], 'warm', -1);
+  [['P',202,98],['Q',140,140],['R',78,112]].forEach(function(p){ s+='<circle cx="'+p[1]+'" cy="'+p[2]+'" r="3" fill="#000"/><text x="'+(p[1]+5)+'" y="'+(p[2]-4)+'" font-size="12" font-weight="bold">'+p[0]+'</text>'; });
+  s+='<text x="18" y="22" font-size="10">北</text><line x1="22" y1="26" x2="22" y2="48" stroke="#000" stroke-width="1.2"/><polygon points="22,24 18,32 26,32" fill="#000"/>';
+  return s+'</svg>';
+}
+function obsTable(kind){
+  var hrs=[0,3,6,9,12,15,18,21], p=ri(3,5), T=[], P=[], W=[], S=[];
+  if (kind==='cold'){
+    var t0=ri(15,17), p0=ri(1008,1010);
+    for (var i=0;i<8;i++){
+      if (i<p){ T.push(t0+(i>=2?1:0)+(i>=p-1?1:0)); P.push(p0-i); W.push(pick(['南南西','南西','南'])); S.push(i===p-1?'くもり':pick(['くもり','晴れ'])); }
+      else { T.push(t0-ri(4,5)-(i-p)); P.push(p0-p+1+(i-p)*2); W.push(pick(['北北西','北','北西'])); S.push(i===p?'雨':'くもり'); }
+    }
+  } else {
+    var t1=ri(9,11), p1=ri(1010,1012);
+    for (var j=0;j<8;j++){
+      if (j<p){ T.push(t1+(j>=3?1:0)); P.push(p1-j); W.push(pick(['東南東','東','南東'])); S.push(j>=p-3?'雨':'くもり'); }
+      else { T.push(t1+ri(4,5)+(j>p?1:0)); P.push(p1-p); W.push(pick(['南南西','南西','南'])); S.push('くもり'); }
+    }
+  }
+  var h='<table class="dt"><tr><th>時刻〔時〕</th>'+hrs.map(function(x){return '<td>'+x+'</td>';}).join('')+'</tr>'
+   +'<tr><th>気温〔℃〕</th>'+T.map(function(x){return '<td>'+x+'</td>';}).join('')+'</tr>'
+   +'<tr><th>気圧〔hPa〕</th>'+P.map(function(x){return '<td>'+x+'</td>';}).join('')+'</tr>'
+   +'<tr><th>風向</th>'+W.map(function(x){return '<td style="font-size:9pt">'+x+'</td>';}).join('')+'</tr>'
+   +'<tr><th>天気</th>'+S.map(function(x){return '<td style="font-size:9pt">'+x+'</td>';}).join('')+'</tr></table>';
+  return {h:h, from:hrs[p-1], to:hrs[p]};
+}
+
+/* ===== 問題バンク =====
+   lv：1基礎 2標準 3応用 / ch：章 / t：w語句 c記号 k計算 d記述・作図
+   g：同じグループからは1問だけ出す / o＋ai：選択肢（ai＝正解の番号、並びはシャッフル） */
+var BANK=[
+/* ---------------- 基礎 ---------------- */
+{lv:1,ch:1,t:'w',q:'大気の状態や，大気中で起こる雨・雪・風などのさまざまな現象をまとめて何といいますか。',a:'気象',e:''},
+{lv:1,ch:1,t:'w',g:'unryo',f:function(){ var v=pick([['0〜1','快晴'],['2〜8','晴れ'],['9〜10','くもり']]); return {q:'雨や雪が降っていないとき，雲量が'+v[0]+'の天気を何といいますか。',a:v[1],e:'雲量0〜1は快晴，2〜8は晴れ，9〜10はくもり。'}; }},
+{lv:1,ch:1,t:'w',q:'風がふいてくる方向を何といいますか。',a:'風向',e:'風がふいていく方向ではなく，ふいてくる方向。16方位で表す。'},
+{lv:1,ch:1,t:'w',q:'風の強さを，風力階級表にもとづいて0〜12の13段階で表したものを何といいますか。',a:'風力',e:''},
+{lv:1,ch:1,t:'w',q:'上空にある空気にはたらく重力によって，地球上の物にはたらく圧力を何といいますか。',a:'大気圧（気圧）',e:''},
+{lv:1,ch:1,t:'w',q:'1気圧は約何hPaですか。',a:'約1013hPa',e:'hPaはヘクトパスカルと読む。1hPa＝100Pa。'},
+{lv:1,ch:1,t:'w',q:'物体どうしがふれ合う面にはたらく，単位面積あたりの力の大きさを何といいますか。',a:'圧力',e:'圧力〔Pa〕＝面を垂直におす力〔N〕÷力がはたらく面積〔m²〕'},
+{lv:1,ch:1,t:'w',q:'圧力の単位Paは何と読みますか。カタカナで書きなさい。',a:'パスカル',e:'1Pa＝1N/m²'},
+{lv:1,ch:1,t:'w',q:'同じ時刻に観測した気圧の等しい地点を，なめらかに結んだ曲線を何といいますか。',a:'等圧線',e:''},
+{lv:1,ch:1,t:'w',g:'kouki',f:function(){ var v=pick([['高い','高気圧'],['低い','低気圧']]); return {q:'中心部の気圧が，周囲よりも'+v[0]+'ところを何といいますか。',a:v[1],e:''}; }},
+{lv:1,ch:1,t:'w',g:'kiryu',f:function(){ var v=pick([['高気圧','下降気流','下降気流のため雲ができにくく，晴れることが多い。'],['低気圧','上昇気流','上昇気流のため雲ができやすく，くもりや雨になりやすい。']]); return {q:v[0]+'の中心付近で生じている気流は，上昇気流・下降気流のどちらですか。',a:v[1],e:v[2]}; }},
+{lv:1,ch:1,t:'w',q:'空気中の水蒸気が冷やされて，水滴に変わり始めるときの温度を何といいますか。',a:'露点',e:''},
+{lv:1,ch:1,t:'w',q:'1m³の空気がふくむことのできる水蒸気の最大質量を何といいますか。',a:'飽和水蒸気量',e:'気温が高いほど大きくなる。'},
+{lv:1,ch:1,t:'w',q:'飽和水蒸気量に対する，空気1m³中にふくまれる水蒸気の質量の割合を百分率（％）で表したものを何といいますか。',a:'湿度',e:'湿度〔％〕＝空気1m³中の水蒸気の質量÷その気温での飽和水蒸気量×100'},
+{lv:1,ch:1,t:'w',q:'空気中の水蒸気が水滴に変わって，地表付近にうかんでいる現象を何といいますか。',a:'霧',e:''},
+{lv:1,ch:1,t:'w',g:'kigou',f:function(){ var w=pick(['快晴','晴れ','くもり','雨','雪']); return {q:'右の天気記号が表す天気を書きなさい。',fig:wsym(w,null,0,18),a:w,e:'○快晴，⦶晴れ，◎くもり，●雨，⊗雪。'}; }},
+{lv:1,ch:2,t:'w',g:'shinku',f:function(){ var v=pick([['ふくろの中の空気の温度','下がる'],['容器内の気圧','下がる'],['ふくろの中の空気の体積','大きくなる（ふくらむ）']]); return {q:'少量の水と線香のけむりを入れたふくろを簡易真空容器に入れ，容器の空気をぬいていきました。'+v[0]+'はどうなりますか。',a:v[1],e:'空気をぬくと気圧が下がり，ふくろがふくらむ（膨張する）。空気は膨張すると温度が下がる。'}; }},
+{lv:1,ch:2,t:'w',q:'簡易真空容器の空気をぬいたとき，ふくろの中にできた白いくもりは何ですか。',a:'水滴（小さな水の粒）',e:'温度が露点より低くなり，水蒸気が水滴になった。'},
+{lv:1,ch:2,t:'w',q:'空気のかたまりが上昇すると，上空の気圧が低いため，空気のかたまりはどうなりますか。',a:'膨張する（ふくらむ）',e:'膨張すると温度が下がり，露点に達すると雲ができる。'},
+{lv:1,ch:2,t:'w',q:'地球上の水が，状態を変えながら地球表面と大気の間を循環していることを何といいますか。',a:'水の循環',e:''},
+{lv:1,ch:2,t:'w',q:'水の循環を起こしているエネルギーは，主に何からのエネルギーですか。',a:'太陽（の光）',e:''},
+{lv:1,ch:2,t:'w',q:'気温や湿度が，広い範囲でほぼ一様な大きな空気のかたまりを何といいますか。',a:'気団',e:''},
+{lv:1,ch:2,t:'w',q:'気温や湿度などの性質のちがう気団が接したときにできる，境界の面を何といいますか。',a:'前線面',e:''},
+{lv:1,ch:2,t:'w',q:'前線面が地表と接したところを何といいますか。',a:'前線',e:''},
+{lv:1,ch:2,t:'w',q:'寒気が暖気の下にもぐりこみ，暖気をおし上げながら進む前線を何といいますか。',a:'寒冷前線',e:''},
+{lv:1,ch:2,t:'w',q:'暖気が寒気の上にはい上がり，寒気をおしやりながら進む前線を何といいますか。',a:'温暖前線',e:''},
+{lv:1,ch:2,t:'w',q:'寒冷前線が温暖前線に追いついてできる前線を何といいますか。',a:'閉そく前線',e:''},
+{lv:1,ch:2,t:'w',q:'寒気と暖気がぶつかり合って，ほとんど位置が変わらない前線を何といいますか。',a:'停滞前線',e:''},
+{lv:1,ch:2,t:'w',q:'中緯度帯で発生し，前線をともなう低気圧を何といいますか。',a:'温帯低気圧',e:'西に寒冷前線，東に温暖前線をともなうことが多い。'},
+{lv:1,ch:2,t:'w',g:'kumo',f:function(){ var v=pick([['寒冷前線付近で，強い上昇気流によって発達する雲','積乱雲'],['温暖前線付近で発達し，あま雲ともよばれる雲','乱層雲']]); return {q:v[0]+'を何といいますか。',a:v[1],e:''}; }},
+{lv:1,ch:2,t:'w',g:'tuuka',f:function(){ var v=pick([['寒冷前線','気温','下がる'],['温暖前線','気温','上がる'],['寒冷前線','風向','北寄りに変わる'],['温暖前線','風向','南寄りに変わる']]); return {q:v[0]+'が通過したあと，'+v[1]+'はどうなりますか。',a:v[2],e:'寒冷前線の通過後は寒気におおわれ，気温が下がり北寄りの風。温暖前線の通過後は暖気におおわれ，気温が上がり南寄りの風。'}; }},
+{lv:1,ch:2,t:'w',q:'閉そく前線ができると，地表は寒気・暖気のどちらにおおわれますか。',a:'寒気',e:'暖気は上空におし上げられる。やがて温帯低気圧は消えていく。'},
+{lv:1,ch:3,t:'w',g:'hensei',q:'中緯度帯の上空を，西から東に向かって地球を1周するようにふいている風を何といいますか。',a:'偏西風',e:'日本付近の天気が西から東へ変わることが多いのは，偏西風のため。'},
+{lv:1,ch:3,t:'w',q:'大陸と海洋のあたたまり方のちがいによって生じる，季節に特徴的な風を何といいますか。',a:'季節風',e:''},
+{lv:1,ch:3,t:'w',g:'kairiku',f:function(){ var v=pick([['晴れた日の昼に，海から陸に向かってふく風','海風'],['晴れた日の夜に，陸から海に向かってふく風','陸風'],['海風と陸風をまとめて','海陸風']]); return {q:v[0]+'を何といいますか。',a:v[1],e:'昼は海から陸へ海風，夜は陸から海へ陸風がふく。'}; }},
+{lv:1,ch:3,t:'w',q:'朝や夕方に陸上と海上の温度差が小さくなり，風がやむことを何といいますか。',a:'なぎ',e:''},
+{lv:1,ch:3,t:'w',g:'fuyu1',f:function(){ var v=pick([['冬にユーラシア大陸で発達する高気圧','シベリア高気圧'],['シベリア高気圧によってできる，冷たく乾燥した気団','シベリア気団']]); return {q:v[0]+'を何といいますか。',a:v[1],e:''}; }},
+{lv:1,ch:3,t:'w',q:'冬の日本付近に見られる，西に高気圧，東に低気圧がある気圧配置を何といいますか。',a:'西高東低',e:'等圧線が南北に混み合い，北西の季節風が強くふく。'},
+{lv:1,ch:3,t:'w',g:'kazamuki',f:function(){ var v=pick([['冬','北西'],['夏','南東']]); return {q:v[0]+'に日本付近でふく季節風の風向を書きなさい。',a:v[1],e:'冬は大陸から海へ北西の風，夏は海から大陸へ南東の風。'}; }},
+{lv:1,ch:3,t:'w',g:'natsu1',f:function(){ var v=pick([['夏に日本列島の南東で発達する高気圧','太平洋高気圧'],['太平洋高気圧によってできる，あたたかくしめった気団','小笠原気団']]); return {q:v[0]+'を何といいますか。',a:v[1],e:''}; }},
+{lv:1,ch:3,t:'w',q:'春と秋によく見られる，西から東へ移動していく高気圧を何といいますか。',a:'移動性高気圧',e:''},
+{lv:1,ch:3,t:'w',g:'tuyu',f:function(){ var v=pick([['初夏に停滞前線ができ，雨やくもりの日が多くなる時期','つゆ（梅雨）'],['つゆの時期に日本列島付近にできる停滞前線','梅雨前線'],['夏の終わりにできる，梅雨前線と同じような停滞前線','秋雨前線']]); return {q:v[0]+'を何といいますか。',a:v[1],e:''}; }},
+{lv:1,ch:3,t:'w',q:'つゆの時期に，日本列島の北側にある冷たくしめった気団を何といいますか。',a:'オホーツク海気団',e:'南側の小笠原気団との間に梅雨前線ができる。'},
+{lv:1,ch:3,t:'w',q:'低緯度の熱帯地方で発生した熱帯低気圧のうち，最大風速が約17m/s以上に発達したものを何といいますか。',a:'台風',e:''},
+{lv:1,ch:3,t:'w',q:'地球をとりまく大気を動かしているエネルギーは，主に何からのエネルギーですか。',a:'太陽',e:''},
+{lv:1,ch:3,t:'w',q:'自治体などが作成している，災害が起こると予想される範囲や避難経路などをまとめた地図を何といいますか。',a:'ハザードマップ',e:''},
+{lv:1,ch:3,t:'w',q:'重大な災害が起こるおそれがいちじるしく大きいときに，気象庁から発表される警報を何といいますか。',a:'特別警報',e:''},
+{lv:1,ch:3,t:'w',q:'冬の太平洋側では，晴れ・雪のどちらの天気が続くことが多いですか。',a:'晴れ',e:'山地をこえた冷たく乾燥した風がふくため，乾燥した晴れの日が多い。'},
+
+/* ---------------- 標準 ---------------- */
+{lv:2,ch:1,t:'c',q:'雨や雪は降っておらず，空全体の7割が雲におおわれていました。このときの天気はどれですか。',o:['快晴','晴れ','くもり','雨'],ai:1,e:'雲量7は2〜8の範囲なので晴れ。'},
+{lv:2,ch:1,t:'w',g:'kigou2',f:function(){ var w=pick(['快晴','晴れ','くもり','雨']), d=pick([0,2,4,6,8,10,12,14]), F=ri(1,6); return {q:'右の天気記号が表す天気・風向・風力をそれぞれ書きなさい。',fig:wsym(w,d,F,28),a:'天気：'+w+'　風向：'+DIR16[d]+'　風力：'+F,e:'矢の向きが風向（風がふいてくる方位），矢ばねの数が風力を表す。',w2:true}; }},
+{lv:2,ch:1,t:'c',g:'kaze',f:function(){ var hi=rnd()<0.5; return {q:'北半球で，'+(hi?'高気圧':'低気圧')+'の中心付近の地表の風のふき方として正しいものはどれですか。',o:['時計回りにふき出す','反時計回りにふき出す','時計回りにふきこむ','反時計回りにふきこむ'],ai:hi?0:3,e:'高気圧からは時計回りにふき出し，低気圧には反時計回りにふきこむ。'}; }},
+{lv:2,ch:1,t:'c',q:'露点を調べる実験で，金属製のコップを使う理由として正しいものはどれですか。',o:['熱を伝えやすく，コップの表面付近の空気の温度を水温とほぼ同じにできるから','熱を伝えにくく，水温が変わりにくいから','表面に水滴がつきにくいから','光を反射して，温度計が読みやすいから'],ai:0,e:'金属は熱を伝えやすい。コップの表面がくもり始めたときの水温が露点になる。'},
+{lv:2,ch:1,t:'k',g:'atsu1',f:function(){ var F=pick([20,30,40,60,80,100,120]), S=pick([100,200,400,500,800]); var P=F*10000/S; return {q:'重さ（はたらく重力）が'+F+'Nの物体を，底面積'+S+'cm²の面を下にして水平な床に置きました。床が物体からうける圧力は何Paですか。',a:P+'Pa',e:S+'cm²＝'+(S/10000)+'m²　圧力＝'+F+'N÷'+(S/10000)+'m²＝'+P+'Pa（cm²をm²に直してから計算する）'}; }},
+{lv:2,ch:1,t:'k',g:'shitsu1',f:function(){ var T=pick([10,12,14,15,16,18,20,22,24,25,26,28,30]), H=pick([40,45,50,55,60,65,70,75,80,85,90]); var x=Math.round(SAT[T]*H)/100; x=Math.round(x*10)/10; var h=Math.round(x/SAT[T]*100); return {q:'気温'+T+'℃の空気1m³中に，'+x.toFixed(1)+'gの水蒸気がふくまれています。この空気の湿度は何％ですか。小数第1位を四捨五入して整数で答えなさい。ただし，'+T+'℃の飽和水蒸気量は'+SAT[T].toFixed(1)+'g/m³とします。',a:h+'％',e:x.toFixed(1)+'÷'+SAT[T].toFixed(1)+'×100＝'+(x/SAT[T]*100).toFixed(2)+'… → '+h+'％'}; }},
+{lv:2,ch:1,t:'k',g:'shitsu2',f:function(){ var T=pick([10,15,20,25,30]), H=pick([40,50,60,70,80,90]); var v=SAT[T]*H/100; return {q:'気温'+T+'℃，湿度'+H+'％の空気1m³中にふくまれる水蒸気の質量は何gですか。小数第2位を四捨五入して小数第1位まで答えなさい。',fig:satTable([0,5,10,15,20,25,30]),a:f1(v)+'g',e:SAT[T].toFixed(1)+'×'+(H/100)+'＝'+(Math.round(v*100)/100)+' → '+f1(v)+'g（飽和水蒸気量×湿度÷100）'}; }},
+{lv:2,ch:2,t:'c',q:'水そうを仕切りで2つに分け，Aには氷水で冷やした空気，Bにはあたたかい空気を入れました。仕切りを上げると，空気はどうなりますか。',o:['Aの空気もBの空気も動かない','Aの空気がBの空気の上にはい上がる','Aの空気がBの空気の下にもぐりこむ','Bの空気がAの空気の下にもぐりこむ'],ai:2,e:'冷たい空気は密度が大きいので，あたたかい空気の下にもぐりこむ。'},
+{lv:2,ch:2,t:'w',q:'冷たい空気とあたたかい空気では，密度が大きいのはどちらですか。',a:'冷たい空気',e:'そのため寒気は暖気の下に，暖気は寒気の上にいく。'},
+{lv:2,ch:2,t:'c',q:'雲ができるまでの順番として正しいものはどれですか。',o:['空気が上昇する→膨張する→温度が下がる→露点に達する→水滴ができる','空気が上昇する→収縮する→温度が上がる→露点に達する→水滴ができる','空気が下降する→膨張する→温度が下がる→露点に達する→水滴ができる','空気が上昇する→膨張する→温度が上がる→露点に達する→水滴ができる'],ai:0,e:'上昇→気圧が低いので膨張→温度が下がる→露点に達する→水蒸気が水滴（氷の粒）になる。'},
+{lv:2,ch:2,t:'c',g:'ame',f:function(){ var c=rnd()<0.5; return {q:(c?'寒冷前線':'温暖前線')+'が通過するときの雨の降り方として正しいものはどれですか。',o:['強い雨が短時間降る','弱い雨が長時間降り続く','強い雨が長時間降り続く','弱い雨が短時間降る'],ai:c?0:1,e:'寒冷前線は積乱雲で強い雨が短時間，温暖前線は乱層雲などで弱い雨が長時間。'}; }},
+{lv:2,ch:2,t:'c',q:'前線について説明した次のア〜ウのうち，正しいものをすべて選びなさい。<span class="ch1">ア　停滞前線は，暖気と寒気がぶつかり合ってできる。</span><span class="ch1">イ　寒冷前線は，温暖前線より移動する速さが速い。</span><span class="ch1">ウ　閉そく前線ができると，付近の地表は暖気でおおわれる。</span>',a:'ア・イ',e:'閉そく前線ができると，地表は寒気におおわれる（ウはまちがい）。'},
+{lv:2,ch:2,t:'w',g:'frontsym',f:function(){ var v=pick([['cold','寒冷前線'],['warm','温暖前線'],['occ','閉そく前線'],['stat','停滞前線']]); return {q:'右の天気図記号が表す前線を何といいますか。',fig:frontSymbolSvg(v[0]),a:v[1],e:'▲が並ぶ＝寒冷前線，半円が並ぶ＝温暖前線，▲と半円が同じ側に交互＝閉そく前線，反対側に交互＝停滞前線。'}; }},
+{lv:2,ch:2,t:'c',g:'low',f:function(){ var v=pick([
+  ['図は，日本付近の温帯低気圧を表しています。雨が降っていると考えられる地点を，P〜Rからすべて選びなさい。','P・R','Pは温暖前線の前方で，広い範囲で弱い雨。Rは寒冷前線のすぐ後ろで，せまい範囲で強い雨。Qは2つの前線の間で，暖気におおわれている。'],
+  ['図は，日本付近の温帯低気圧を表しています。この後，風向が南寄りに変わり，気温が上がると考えられる地点を，P〜Rから選びなさい。','P','前線は西から東へ移動する。Pにはこの後温暖前線が通過する。'],
+  ['図は，日本付近の温帯低気圧を表しています。この後，強い雨が短時間降り，気温が下がると考えられる地点を，P〜Rから選びなさい。','Q','前線は西から東へ移動する。Qにはこの後寒冷前線が通過する。']]);
+  return {q:v[0],fig:lowFig(),a:v[1],e:v[2]}; }},
+{lv:2,ch:1,t:'w',g:'ox',f:function(){ var v=pick([
+  ['雲は，空気が上昇して空気の温度が'+U('上がり')+'，露点に達することによってできる。','下がり'],
+  ['温暖前線付近では弱い雨が長時間降り続き，通過後は風向が'+U('南寄り')+'に変わる。','○'],
+  ['寒冷前線の通過後は，'+U('暖気')+'におおわれて気温が下がる。','寒気'],
+  ['寒冷前線が温暖前線に追いついてできる前線を'+U('停滞前線')+'という。','閉そく前線'],
+  ['日本列島の天気は，偏西風の影響をうけて'+U('東から西')+'に変わることが多い。','西から東'],
+  ['冬は，ユーラシア大陸上で'+U('シベリア高気圧')+'が発達する。','○'],
+  ['日本の夏の天気は，'+U('オホーツク海気団')+'の影響をうけるため，高温多湿で晴れることが多い。','小笠原気団'],
+  ['つゆに日本列島付近にできる停滞前線を，'+U('梅雨前線')+'という。','○']]);
+  return {q:'下線部が正しければ○，まちがっていれば正しく書きかえなさい。<br>'+v[0],a:v[1],e:''}; }},
+{lv:2,ch:3,t:'w',g:'kisetsu',f:function(){ var v=pick([
+  ['冬，ユーラシア大陸と太平洋で，冷たくなるのはどちらですか。','ユーラシア大陸','陸は海よりあたたまりやすく冷えやすい。'],
+  ['冬，大規模な高気圧ができるのは，ユーラシア大陸と太平洋のどちらですか。','ユーラシア大陸','冷えた大陸上で下降気流が生じ，シベリア高気圧ができる。'],
+  ['夏，ユーラシア大陸と太平洋で，あたたかくなるのはどちらですか。','ユーラシア大陸','陸は海よりあたたまりやすい。'],
+  ['夏，大規模な高気圧ができるのは，ユーラシア大陸と太平洋のどちらですか。','太平洋','大陸があたたまって気圧が低くなり，太平洋側の気圧が高くなる（太平洋高気圧）。']]);
+  return {q:v[0],a:v[1],e:v[2]}; }},
+{lv:2,ch:3,t:'w',g:'kairiku2',f:function(){ var day=rnd()<0.5;
+  return {q:(day?'晴れた日の昼':'晴れた日の夜')+'に海岸付近でふく風について説明した次の文の①〜③にあてはまる言葉を，（　）から選びなさい。<br>'+(day?'昼':'夜')+'は（①　陸・海　）の気温のほうが高くなり，（①）上で上昇気流が生じて気圧が（②　高く・低く　）なる。そのため，風は（③　海から陸・陸から海　）へ向かってふく。',
+   a:'①'+(day?'陸':'海')+'　②低く　③'+(day?'海から陸':'陸から海'),e:'陸は海よりあたたまりやすく冷えやすい。風は気圧の高いほうから低いほうへふく。'+(day?'昼にふく海から陸への風を海風という。':'夜にふく陸から海への風を陸風という。'),w2:true}; }},
+{lv:2,ch:3,t:'c',g:'dan',f:function(){ var v=pick([['シベリア気団',0],['小笠原気団',1],['オホーツク海気団',2]]); return {q:v[0]+'の性質として正しいものはどれですか。',o:['冷たく乾燥している','あたたかくしめっている','冷たくしめっている','あたたかく乾燥している'],ai:v[1],e:'シベリア気団＝冷たく乾燥，小笠原気団＝あたたかくしめっている，オホーツク海気団＝冷たくしめっている。'}; }},
+{lv:2,ch:3,t:'c',g:'tenkizu',f:function(){ var v=pick([
+  ['西に高気圧，東に低気圧があり，等圧線が南北方向にせまい間隔で並んでいる。',3],
+  ['日本の南東に大きな高気圧があり，南に高気圧，北に低気圧がある。',2],
+  ['東西にのびる停滞前線が，日本列島付近に長い間とどまっている。',1],
+  ['高気圧と低気圧が，日本付近を西から東へ交互に通過していく。',0]]);
+  return {q:'次のような天気図が見られる季節はどれですか。<br>「'+v[0]+'」',o:['春','つゆ','夏','冬'],ai:v[1],e:'冬＝西高東低，夏＝南高北低（太平洋高気圧），つゆ＝梅雨前線，春・秋＝移動性高気圧と低気圧が交互に通過。',nosh:true}; }},
+{lv:2,ch:3,t:'c',q:'冬に日本海側で雪が多く降るしくみとして正しいものはどれですか。',o:['大陸からの冷たく乾燥した季節風が，日本海の上で水蒸気を多くふくみ，山地にぶつかって上昇して雲ができるから','太平洋からのあたたかくしめった季節風が，山地にぶつかって雲ができるから','日本海側に移動性高気圧がとどまり，下降気流が生じるから','梅雨前線が日本海側に長くとどまるから'],ai:0,e:'山地をこえた風は水蒸気を失い，太平洋側では乾燥した晴れの日が多くなる。'},
+{lv:2,ch:3,t:'c',q:'春や秋の天気の特徴として正しいものはどれですか。',o:['日本海側ではおだやかな晴れの天気が長期間続く','日本海側では雨の天気が長期間続く','同じ天気が長続きしにくく，周期的に変わる'],ai:2,e:'移動性高気圧と低気圧が交互に通過するため。'},
+{lv:2,ch:3,t:'c',q:'梅雨前線ができる原因となる気団の組み合わせとして正しいものはどれですか。',o:['オホーツク海気団と小笠原気団','シベリア気団とオホーツク海気団','シベリア気団と小笠原気団'],ai:0,e:'北の冷たくしめったオホーツク海気団と，南のあたたかくしめった小笠原気団の間にできる。'},
+{lv:2,ch:3,t:'w',q:'夏になって太平洋高気圧の勢力が強くなると，梅雨前線はどの方位へ移動して，つゆが明けますか。',a:'北',e:''},
+{lv:2,ch:3,t:'c',g:'taifu',f:function(){ var v=pick([
+  ['台風の中心付近で生じている気流はどれですか。',['上昇気流','下降気流'],0,'あたたかくしめった空気が集まり，強い上昇気流が生じて積乱雲が発達する。'],
+  ['夏の終わりから秋に日本付近へ北上した台風が，東寄りに進路を変えるのは何の影響ですか。',['偏西風','季節風','海陸風','貿易風'],0,'日本付近の上空には偏西風がふいている。']]);
+  return {q:v[0],o:v[1],ai:v[2],e:v[3]}; }},
+{lv:2,ch:3,t:'w',g:'suna',f:function(){ var v=pick([
+  ['ライトで照らしてあたためたとき，より温度が高くなるのは，砂・水のどちらですか。','砂','砂（陸）は水（海）よりあたたまりやすい。'],
+  ['ライトで照らしてあたためたとき，空気が上に動くのは，砂・水のどちらの上の空気ですか。','砂の上','あたたまった砂の上で上昇気流が生じ，水の上から砂の上へけむりが流れる。'],
+  ['ライトを消してしばらくすると，線香のけむりの流れる向きは，あたためていたときと同じになりますか，逆になりますか。','逆になる','砂は水より冷えやすく，砂の上の気圧が高くなるため。']]);
+  return {q:'砂と水を入れたトレイを水そうの中に入れ，間に線香を立てる実験をしました。'+v[0],a:v[1],e:v[2]}; }},
+{lv:2,ch:3,t:'c',q:'ある日，大阪で雨が降っていました。このあと東京の天気はどうなると予想できますか。',o:['大阪の雨雲が西から東へ移動し，東京でも雨が降ると予想できる','大阪の雨雲が東から西へ移動し，東京は晴れると予想できる','東京の天気は大阪の天気と関係がない'],ai:0,e:'日本付近の天気は，偏西風の影響で西から東へ変わることが多い。'},
+
+/* ---------------- 応用 ---------------- */
+{lv:3,ch:1,t:'k',g:'kashitsu',f:function(){ var T=pick([20,22,24,25,26]), H1=pick([20,25,30,35,40]), H2=H1+pick([15,20,25,30]), V=pick([20,25,30,40,50]); var g=SAT[T]*(H2-H1)/100*V; return {q:'容積'+V+'m³の部屋の温度を'+T+'℃に保ったまま，加湿器で湿度を'+H1+'％から'+H2+'％に上げました。部屋の中の水蒸気の質量は何g増加しましたか。小数第1位を四捨五入して整数で答えなさい。ただし，'+T+'℃の飽和水蒸気量は'+SAT[T].toFixed(1)+'g/m³とします。',a:Math.round(g)+'g',e:'1m³あたりの増加量：'+SAT[T].toFixed(1)+'×'+((H2-H1)/100)+'＝'+(Math.round(SAT[T]*(H2-H1))/100)+'g　部屋全体：×'+V+'＝'+(Math.round(g*100)/100)+' → '+Math.round(g)+'g'}; }},
+{lv:3,ch:1,t:'k',g:'sa',f:function(){ var T1=pick([20,25,30]), T2=pick([0,5,10]), H=pick([60,70,80,90]); var d=(SAT[T1]-SAT[T2])*H/100; return {q:'気温'+T1+'℃と気温'+T2+'℃で，ともに湿度が'+H+'％のとき，空気1m³にふくまれる水蒸気量の差は何gですか。小数第2位を四捨五入して小数第1位まで答えなさい。',fig:satTable([0,5,10,15,20,25,30]),a:f1(d)+'g',e:T1+'℃：'+SAT[T1].toFixed(1)+'×'+(H/100)+'＝'+(Math.round(SAT[T1]*H)/100)+'g，'+T2+'℃：'+SAT[T2].toFixed(1)+'×'+(H/100)+'＝'+(Math.round(SAT[T2]*H)/100)+'g　差：'+(Math.round(d*100)/100)+' → '+f1(d)+'g'}; }},
+{lv:3,ch:1,t:'k',g:'roten',f:function(){ var T=pick([20,22,24,25,26,28,30]), D=T-ri(3,15); var h=Math.round(SAT[D]/SAT[T]*100); return {q:'気温'+T+'℃の空気の露点を調べたところ，'+D+'℃でした。この空気の湿度は何％ですか。小数第1位を四捨五入して整数で答えなさい。',fig:satTable(uniq([T,D,T-2,D+2>=T?D-2:D+2])),a:h+'％',e:'露点'+D+'℃の飽和水蒸気量'+SAT[D].toFixed(1)+'gが，この空気1m³中の水蒸気量。'+SAT[D].toFixed(1)+'÷'+SAT[T].toFixed(1)+'×100＝'+(SAT[D]/SAT[T]*100).toFixed(2)+'… → '+h+'％'}; }},
+{lv:3,ch:1,t:'k',g:'suiteki',f:function(){ var T=pick([20,22,24,25,26,28,30]), H=pick([60,70,80,90]); var v=SAT[T]*H/100; var cand=[]; for (var x=0;x<=T-6;x++){ if (SAT[x] < v-1.5) cand.push(x); } var X=pick(cand.slice(-6)); var w=v-SAT[X];
+  return {q:'気温'+T+'℃，湿度'+H+'％の空気1m³を，'+X+'℃まで冷やしました。このとき，何gの水蒸気が水滴になりますか。小数第2位を四捨五入して小数第1位まで答えなさい。',fig:satTable(uniq([T,X,T-4,X+4])),a:f1(w)+'g',e:'ふくまれる水蒸気：'+SAT[T].toFixed(1)+'×'+(H/100)+'＝'+(Math.round(v*100)/100)+'g　'+X+'℃でふくめるのは'+SAT[X].toFixed(1)+'gまで。差：'+(Math.round(v*100)/100)+'－'+SAT[X].toFixed(1)+'＝'+(Math.round(w*100)/100)+' → '+f1(w)+'g'}; }},
+{lv:3,ch:1,t:'k',g:'taikiryoku',f:function(){ var S=pick([200,300,400,500,600,800]); return {q:'机にぴったりとはりついたゴム板があります。ゴム板の上面の面積が'+S+'cm²，大気圧が1000hPaのとき，ゴム板の上面全体にはたらく大気による力の大きさは何Nですか。',a:(S*10)+'N',e:'1000hPa＝100000Pa（N/m²），'+S+'cm²＝'+(S/10000)+'m²　力＝圧力×面積＝100000×'+(S/10000)+'＝'+(S*10)+'N'}; }},
+{lv:3,ch:1,t:'k',g:'menseki',f:function(){ var N,P,A; do { N=pick([30,40,60,80,90,120]); P=pick([100,120,150,200,300,400]); A=N/P; } while (Math.abs(A*100-Math.round(A*100))>1e-9); return {q:'はたらく重力の大きさが'+N+'Nの直方体を水平面に置いたとき，物体が水平面におよぼす圧力は'+P+'Paでした。このときの物体の底面積は何m²ですか。',a:A+'m²',e:'面積＝力÷圧力＝'+N+'÷'+P+'＝'+A+'m²'}; }},
+{lv:3,ch:1,t:'k',g:'renga',f:function(){ var d=pick([[20,10,5],[30,10,5],[20,10,4],[20,5,4],[40,20,5]]), W=pick([10,20,30,60]); var mx=W*10000/(d[1]*d[2]); return {q:'縦'+d[0]+'cm，横'+d[1]+'cm，高さ'+d[2]+'cmの直方体のレンガ（はたらく重力'+W+'N）を，向きを変えて水平な床に置きます。<br>①床がうける圧力が最大になるときの圧力は何Paですか。　②最大の圧力は，最小の圧力の何倍ですか。',a:'①'+mx+'Pa　②'+(d[0]/d[2])+'倍',e:'面積が最小（'+d[1]+'cm×'+d[2]+'cm＝'+(d[1]*d[2])+'cm²）の面を下にすると圧力は最大：'+W+'÷'+(d[1]*d[2]/10000)+'＝'+mx+'Pa。最小は'+d[0]+'cm×'+d[1]+'cmの面。面積が'+(d[0]*d[1])+'÷'+(d[1]*d[2])+'＝'+(d[0]/d[2])+'倍ちがうので，圧力も'+(d[0]/d[2])+'倍。',w2:true}; }},
+{lv:3,ch:1,t:'d',g:'sakuzu',f:function(){ var w=pick(['快晴','晴れ','くもり','雨']), d=pick([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]), F=ri(1,5); return {q:'【作図】次の天気・風向・風力を，天気図記号を用いて右の図にかき入れなさい。<br>天気：'+w+'　風向：'+DIR16[d]+'　風力：'+F,fig:compass16(),nobox:true,a:'下の図のようにかく。',fig2:wsym(w,d,F,30),e:'矢は風がふいてくる方位（'+DIR16[d]+'）に向けてかく。矢ばねは'+F+'本。'}; }},
+{lv:3,ch:2,t:'d',g:'zenkiroku',f:function(){ var c=rnd()<0.5; var o=obsTable(c?'cold':'warm'); return {q:'次の表は，ある地点で3時間ごとに気象観測を行った記録です。この地点を'+(c?'寒冷前線':'温暖前線')+'が通過したのは何時から何時の間ですか。また，そう判断した理由を，気温と風向の変化にふれて書きなさい。',fig:o.h,a:o.from+'時から'+o.to+'時の間<br>理由（例）：'+(c?'気温が急に下がり，風向が南寄りから北寄りに変わったから。':'気温が上がり，風向が東寄りから南寄りに変わったから。'),e:c?'寒冷前線の通過後は寒気におおわれるため，気温が下がり，風向が北寄りに変わる。':'温暖前線の通過後は暖気におおわれるため，気温が上がり，風向が南寄りに変わる。'}; }},
+{lv:3,ch:2,t:'d',q:'簡易真空容器の空気をぬいていくと，透明なふくろの中が白くくもりました。白くくもった理由を，「気圧」「露点」という言葉を用いて書きなさい。',a:'（例）容器内の気圧が下がってふくろの中の空気が膨張し，温度が下がって露点より低くなったため，水蒸気が水滴になったから。',e:'気圧が下がる→膨張→温度が下がる→露点に達する，の順で書く。'},
+{lv:3,ch:2,t:'d',g:'zenkiame',f:function(){ var c=rnd()<0.5; return {q:(c?'寒冷前線':'温暖前線')+'が通過するとき，どのような雨が降りますか。雨の強さと降る時間の長さについて書きなさい。',a:c?'（例）強い雨が短時間降る。':'（例）弱い雨が長時間降り続く。',e:c?'寒気が暖気を急激におし上げ，積乱雲が発達するため。':'暖気がゆるやかに寒気の上をはい上がり，乱層雲などが広い範囲にできるため。'}; }},
+{lv:3,ch:2,t:'d',q:'寒冷前線付近では，強い雨が短時間降ります。その理由を，「上昇気流」「積乱雲」という言葉を用いて書きなさい。',a:'（例）寒気が暖気を急激におし上げて強い上昇気流が生じ，積乱雲が発達するから。',e:''},
+{lv:3,ch:2,t:'d',q:'寒冷前線や温暖前線の前線面で，暖気が寒気の上になっているのはなぜですか。「密度」という言葉を用いて書きなさい。',a:'（例）暖気は寒気より密度が小さいから。',e:'「寒気は暖気より密度が大きいから」でもよい。'},
+{lv:3,ch:2,t:'d',q:'図は，日本付近の温帯低気圧を表しています。地点Qでは，この後，天気・気温・風向はどのように変化すると考えられますか。',fig:lowFig(),a:'（例）寒冷前線が通過して強い雨が短時間降り，気温が下がって，風向が北寄りに変わる。',e:'前線は西から東へ移動するので，Qにはこの後寒冷前線が通過する。'},
+{lv:3,ch:1,t:'d',q:'空気の露点を調べる実験で，金属製のコップを使うのはなぜですか。',a:'（例）金属は熱を伝えやすく，コップの表面付近の空気の温度を，コップの中の水温とほぼ同じにできるから。',e:''},
+{lv:3,ch:1,t:'d',q:'高い山に登ると，ふもとで買ったお菓子のふくろがふくらみます。その理由を，「気圧」という言葉を用いて書きなさい。',a:'（例）高い山の上は気圧が低いため，ふくろの中の空気が膨張するから。',e:'山の上ほど上にある空気の量が少なく，気圧が低い。'},
+{lv:3,ch:1,t:'d',q:'雪の上に立つとき，くつをはいたときよりもスキー板をはいたときのほうが雪にしずみこみにくいのはなぜですか。',a:'（例）雪に接する面積が大きくなり，雪にはたらく圧力が小さくなるから。',e:'力の大きさ（体重）は同じでも，面積が大きいほど圧力は小さい。'},
+{lv:3,ch:1,t:'d',q:'高気圧の中心付近では，雲ができにくく，晴れることが多くなります。その理由を書きなさい。',a:'（例）高気圧の中心付近では下降気流が生じているから。',e:'雲ができやすいのは空気が上昇するとき。'},
+{lv:3,ch:3,t:'d',q:'晴れた日の昼に，海に近い地域でふく風の向きを，そのときの海上と陸上の気圧のちがいにふれて書きなさい。',a:'（例）陸上の気圧が海上より低くなるので，海から陸に向かって風がふく。',e:'昼は陸のほうがあたたまりやすく，陸上で上昇気流が生じて気圧が低くなる。風は気圧の高いほうから低いほうへふく。'},
+{lv:3,ch:3,t:'d',q:'冬にふく北西の季節風は，大陸上では乾燥しているにもかかわらず，日本海側で雪を降らせるしめった風となります。それはなぜですか。',a:'（例）日本海の上を通るときに，大量の水蒸気をふくむから。',e:'しめった風は日本の山地にぶつかって上昇し，雲ができて日本海側に雪を降らせる。'},
+{lv:3,ch:3,t:'d',q:'山地をこえて太平洋側にふく冬の季節風の性質を，温度としめりけについて書きなさい。',a:'（例）冷たく乾燥している。',e:'日本海側で雪を降らせて水蒸気を失っているため。太平洋側は乾燥した晴れの日が多い。'},
+{lv:3,ch:3,t:'d',g:'dan3',f:function(){ var v=pick([['小笠原気団','（例）あたたかくしめっている。'],['シベリア気団','（例）冷たく乾燥している。'],['オホーツク海気団','（例）冷たくしめっている。']]); return {q:v[0]+'は，どのような性質をもっていますか。温度としめりけについて書きなさい。',a:v[1],e:'大陸でできる気団は乾燥し，海上でできる気団はしめっている。北でできる気団は冷たく，南でできる気団はあたたかい。'}; }},
+{lv:3,ch:3,t:'d',q:'つゆの時期に，停滞前線が長い間ほぼ同じ位置にとどまって動かない理由を，前線をつくる2つの気団の名称を用いて簡潔に書きなさい。',a:'（例）オホーツク海気団と小笠原気団の勢力がほぼ同じだから。',e:''},
+{lv:3,ch:3,t:'d',q:'日本付近の低気圧や高気圧が，西から東へ移動することが多いのはなぜですか。',a:'（例）日本列島の上空に偏西風がふいているから。',e:''},
+{lv:3,ch:3,t:'d',q:'秋に日本付近に北上した台風が，東寄りに進路を変えるのはなぜですか。',a:'（例）偏西風の影響をうけるから。',e:''},
+{lv:3,ch:3,t:'d',q:'冬の天気図によく見られる気圧配置の名前を書きなさい。また，このとき日本海側と太平洋側の天気にはどのようなちがいがありますか。',a:'（例）西高東低。日本海側では雪の日が多く，太平洋側では乾燥した晴れの日が多い。',e:''}
+];
+
+/* ===== 設定 ===== */
+var LV=1;
+var LVNAME={1:'基礎',2:'標準',3:'応用'};
+var LVINFO={1:'用語の一問一答。まずは全部答えられるように。',2:'しくみ・記号選択・計算の基本。',3:'記述・計算・資料の読み取り。'};
+var LVN={1:'20',2:'15',3:'10'};
+var PTS={w:4,c:4,k:6,d:8};
+var GTITLE={w:'次の問いに答えなさい。',c:'次の問いに答えなさい。記号で答える問題は，記号で答えなさい。',k:'次の計算問題に答えなさい。',d:'次の問いに答えなさい。記述問題は，文末に注意して書きなさい。'};
+function setLv(l){
+  LV=l;
+  document.querySelectorAll('#panel .lv').forEach(function(b){ b.classList.toggle('on', +b.dataset.lv===l); });
+  document.getElementById('optN').value=LVN[l];
+  newSet();
+}
+function chapters(){ var a=[]; document.querySelectorAll('.chk').forEach(function(c){ if(c.checked) a.push(+c.value); }); return a; }
+
+/* ===== 生成 ===== */
+function build(seed){
+  rnd = mulberry32(seed*3+LV);
+  var n = parseInt(document.getElementById('optN').value,10);
+  var chs = chapters(); if (!chs.length){ chs=[1,2,3]; document.querySelectorAll('.chk').forEach(function(c){c.checked=true;}); }
+  var pool0 = shuffle(BANK.filter(function(b){ return b.lv===LV && chs.indexOf(b.ch)>=0; }));
+  // 問題の種類（語句・記号・計算・記述）がかたよらないよう、種類ごとに交互に並べる
+  var byT={}, tk=[]; pool0.forEach(function(b){ if(!byT[b.t]){ byT[b.t]=[]; tk.push(b.t); } byT[b.t].push(b); });
+  var pool=[]; while (tk.some(function(t){ return byT[t].length; })){ tk.forEach(function(t){ if (byT[t].length) pool.push(byT[t].shift()); }); }
+  var used={}, chosen=[];
+  pool.forEach(function(b){ if (chosen.length>=n) return; if (b.g){ if (used[b.g]) return; used[b.g]=1; } chosen.push(b); });
+  var items = chosen.map(function(b){
+    var it = b.f ? b.f() : {q:b.q,a:b.a,e:b.e,o:b.o,ai:b.ai,fig:b.fig};
+    it.t=b.t; it.ch=b.ch; if (b.o && !it.o){ it.o=b.o; it.ai=b.ai; }
+    if (it.o && it.ai!==undefined){
+      var idx=it.o.map(function(_,i){return i;}); if (!it.nosh) shuffle(idx);
+      var pos=idx.indexOf(it.ai);
+      it.oo=idx.map(function(i){ return it.o[i]; });
+      it.a=LAB[pos]+'<span style="font-weight:normal;text-decoration:none">（'+it.o[it.ai]+'）</span>';
+      it.al=LAB[pos]+'（'+it.o[it.ai]+'）';
+    }
+    return it;
+  });
+  var order=['w','c','k','d'], groups=[];
+  order.forEach(function(t){ var g=items.filter(function(x){return x.t===t;}); if (g.length) groups.push({t:t,list:g}); });
+  var Q='', A='', total=0, ptsSub=[];
+  groups.forEach(function(g,gi){
+    var p=PTS[g.t], sub=p*g.list.length; total+=sub; ptsSub.push((gi+1)+'：'+p+'点×'+g.list.length);
+    // 大問の見出しと(1)が別のページに分かれないよう、見出し＋(1)をひとまとめにする
+    Q+='<div class="qg"><div class="unit" style="margin:18px 0 0"><div class="qh"><span class="num">'+(gi+1)+'</span><span class="inst">'+GTITLE[g.t]+'<span class="pts">［'+p+'点×'+g.list.length+'］</span></span></div><ol class="items">';
+    A+='<h2>'+(gi+1)+'</h2>';
+    g.list.forEach(function(it,i){
+      var no='('+(i+1)+')';
+      var body='<div class="qt">'+no+'　'+it.q+'</div>';
+      if (it.fig) body+='<div class="fig">'+it.fig+'</div>';
+      if (it.oo){ body+='<div class="choices">'+it.oo.map(function(o,k){ return '<span class="ch1">'+LAB[k]+'　'+o+'</span>'; }).join('')+'</div>'; }
+      if (g.t==='d'){ if (!it.nobox) body+='<div class="wl"></div>'; }
+      else body+='<span class="aline'+(it.w2?' w2':'')+'"></span>';
+      var ansHtml='<span class="k">'+it.a+'</span>'+(it.fig2?'<div style="margin-top:4px">'+it.fig2+'</div>':'');
+      body+='<button class="nop sbtn" onclick="this.nextElementSibling.classList.toggle(\'show\')">答え</button><div class="sa nop">'+ansHtml+(it.e?'<br>'+it.e:'')+'</div>';
+      Q+='<li class="unit">'+body+'</li>'+(i===0?'</ol></div><ol class="items">':'');
+      A+='<div class="unit"><div class="a">'+no+'　'+ansHtml+'</div>'+(it.e?'<div class="ex">'+it.e+'</div>':'')+'</div>';
+    });
+    Q+='</ol></div>';
+  });
+  document.getElementById('qArea').innerHTML=Q;
+  document.getElementById('aArea').innerHTML=A;
+  var chName={1:'第1章',2:'第2章',3:'第3章'};
+  var rangeTxt=chs.length===3?'第1章〜第3章':chs.map(function(c){return chName[c];}).join('・');
+  document.getElementById('ttl').textContent='第2学年 理科　天気とその変化　ランダム演習（'+LVNAME[LV]+'）';
+  document.getElementById('subLine').textContent='西新宿中 対策／単元3 天気とその変化（'+rangeTxt+'）　セット No.'+seed;
+  document.getElementById('subLine2').textContent=LVNAME[LV]+'　セット No.'+seed+'　配点　'+ptsSub.join('，')+'　合計'+total+'点';
+  document.getElementById('scoreBox').textContent='／'+total+'点';
+  document.getElementById('rules').innerHTML = {
+    1:'・用語は漢字で書けるようにしておこう（「閉そく前線」は「閉塞前線」でもよい）。<br>・答えられなかった問題は，ワークの「用語チェック」「重要事項のまとめ」で確認しよう。',
+    2:'・記号で答える問題は記号で答えなさい。<br>・計算問題は，問題の指示どおりに四捨五入し，単位もつけて答えなさい。',
+    3:'・記述問題は，「なぜですか」には「〜から。」，性質や様子を聞かれたら「〜。」で終わるように書きなさい。<br>・指定された言葉があるときは，その言葉をそのまま使いなさい。計算は指示どおりに四捨五入し，単位もつけなさい。'
+  }[LV];
+  document.getElementById('memo').innerHTML='<b>■ テスト範囲と勉強のポイント</b>'
+   +'・範囲は単元3「天気とその変化」。ワークでは，第2章「雲のでき方と前線」（p.84〜87），第3章「大気の動きと日本の天気」（p.88〜93），用語チェック（p.95），重要事項のまとめ（p.96〜97），記述ドリル（p.98〜99），単元の完成（p.100〜101）を見直そう。<br>'
+   +{1:'・基礎は用語の確認です。前線の名前（寒冷前線・温暖前線・閉そく前線・停滞前線），気団の名前（シベリア気団・小笠原気団・オホーツク海気団），季節の天気（西高東低・つゆ・移動性高気圧）は，説明を聞いてすぐに名前が出るようにしよう。<br>・まちがえた問題は，答えを見たあとにもう一度「別の問題にする」を押して，同じ用語が出たら答えられるかためそう。',
+     2:'・標準は「どうしてそうなるのか」のしくみの問題です。前線の通過で気温・風向・雨の降り方がどう変わるか，季節風や海陸風がなぜその向きにふくのか（陸は海よりあたたまりやすく冷えやすい），を説明できるようにしよう。<br>・湿度の計算は「水蒸気の量÷飽和水蒸気量×100」，圧力の計算は「力〔N〕÷面積〔m²〕」。cm²はm²に直してから計算しよう。',
+     3:'・応用は記述・計算・資料の読み取りです。標準よりレベルアップしているところは，理由を文章で書く問題と，何段階かの計算が必要な問題です。<br>・気象観測の表では，気温が急に変わり，風向が南寄り↔北寄りに変わった時間帯をさがそう。<br>・記述は解答例と同じ言葉でなくても，大事な言葉（気圧・露点・密度・上昇気流・偏西風など）が入っていて，内容が合っていれば正解です。'}[LV];
+  document.getElementById('optSeed').value=seed;
+  updateBlank();
+}
+function newSet(){ build(1+Math.floor(Math.random()*99999)); }
+function makeFromSeed(){ var s=parseInt(document.getElementById('optSeed').value,10); if(!(s>0)){ alert('セット番号を入れてください'); return; } build(s); }
+function showAll(on){ document.querySelectorAll('#sheet1 .sa').forEach(function(d){ d.classList.toggle('show',on); }); }
+document.getElementById('optN').addEventListener('change', makeFromSeed);
+document.querySelectorAll('.chk').forEach(function(c){ c.addEventListener('change', makeFromSeed); });
+
+/* ===== 問題ページを偶数にする（3ページ以上の奇数なら白紙を1枚入れる） ===== */
+function estimatePages(){
+  var s=document.getElementById('sheet1'), old=s.getAttribute('style')||'';
+  document.body.classList.add('measuring');
+  s.setAttribute('style', old+';padding:0;width:182mm;max-width:182mm;box-shadow:none;margin:0');
+  var h=s.offsetHeight;
+  s.setAttribute('style', old); document.body.classList.remove('measuring');
+  var pageH=265*96/25.4;
+  return Math.max(1, Math.ceil(h*1.05/pageH));
+}
+function updateBlank(){
+  var p=estimatePages(), on=(p>1 && p%2===1);
+  document.getElementById('blankPage').classList.toggle('on', on);
+  document.getElementById('pageInfo').textContent='問題用紙：約'+p+'ページ'+(on?'（白紙を1枚入れて偶数にします）':'');
+}
+window.addEventListener('beforeprint', updateBlank);
+document.getElementById('lvInfo').textContent='';
+// 編集後に保存したファイルを開いたときは作り直さない
+// URLの末尾が #lv2 なら標準、#lv3 なら応用で開く（ポータルのボタン用）
+if (!document.getElementById('qArea').children.length){ var mLv=location.hash.match(/lv([123])/); setLv(mLv?+mLv[1]:1); }
+</script>
+
+<!-- 編集モード（印刷時は非表示） -->
+<div class="nop" id="toolbar" style="position:fixed; top:10px; right:10px; z-index:99; display:flex; gap:6px; font-size:11pt;">
+  <button id="btnEdit" onclick="toggleEdit()" style="padding:6px 12px; border:1.5px solid #222; background:#fff; cursor:pointer;">編集モード：OFF</button>
+  <button onclick="saveHtml()" style="padding:6px 12px; border:1.5px solid #222; background:#fff; cursor:pointer;">保存（HTMLをダウンロード）</button>
+  <button onclick="window.print()" style="padding:6px 12px; border:1.5px solid #222; background:#fff; cursor:pointer;">印刷</button>
+</div>
+<div class="nop" id="editHint" style="display:none; position:fixed; bottom:10px; right:10px; z-index:99; background:#fff; border:1.5px solid #222; padding:6px 12px; font-size:10pt;">文字をクリックしてそのまま書き換えられます。終わったら「保存」で新しいHTMLをダウンロードしてください。</div>
+<style>
+.editing .sheet { outline:2px dashed #888; }
+.editing [contenteditable]:focus { outline:none; }
+</style>
+<script>
+var editing = false;
+function toggleEdit(){
+  editing = !editing;
+  document.querySelectorAll('.sheet').forEach(function(s){ s.contentEditable = editing ? 'true' : 'false'; });
+  document.body.classList.toggle('editing', editing);
+  document.getElementById('btnEdit').textContent = '編集モード：' + (editing ? 'ON' : 'OFF');
+  document.getElementById('editHint').style.display = editing ? 'block' : 'none';
+}
+function saveHtml(){
+  if (editing) toggleEdit();
+  var html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  var blob = new Blob(['﻿'+html], {type:'text/html;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = (document.title || 'test') + '.html';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+</script>
+</body>
+</html>

@@ -61,6 +61,7 @@
   .chip.eng { background: #EFF2F6; color: var(--primary); }
   .chip.math { background: #FBF3E3; color: var(--accent); }
   .chip.jpn { background: #F4EDF1; color: #7A3E62; }
+  .chip.sci { background: #EAF3EC; color: #2F6B45; }
   .sort-btn {
     display: flex; align-items: center; gap: 6px;
     background: #FFFFFF; border: 1px solid #D8D2C4; border-radius: 999px;
@@ -217,6 +218,7 @@
       <a href="#eng-top" class="chip eng">📘 英語</a>
       <a href="#math-top" class="chip math">📐 数学</a>
       <a href="#jpn-top" class="chip jpn">✍️ 国語</a>
+      <a href="#sci-top" class="chip sci">🔬 理科</a>
     </nav>
     <nav class="grades" aria-label="学年で絞り込み">
       <span class="gl">🎓 学年</span>
@@ -255,6 +257,7 @@
     <button type="button" class="tchip" data-tag="公式">公式</button>
     <button type="button" class="tchip" data-tag="計算">計算</button>
     <button type="button" class="tchip" data-tag="都立入試">都立入試</button>
+    <button type="button" class="tchip" data-tag="天気">天気</button>
   </nav>
 
   <div class="quick-links">
@@ -272,6 +275,8 @@
     <a href="#math-check">確認テスト</a>
     <span class="sep"></span>
     <a href="#jpn-kanji">漢字テスト</a>
+    <span class="sep"></span>
+    <a href="#sci-drill">理科 演習</a>
   </div>
 
   <!-- 英語 -->
@@ -693,7 +698,7 @@
           </div>
         </div>
         <div class="card material-item" data-grade="el" data-tags="算数 計算 ランダム たし算 ひき算 九九 かけ算 分数 約分 通分">
-          <div class="thumb has-img"><span class="temoji">🔢</span><img class="timg" src="thumbs/elem-math-addsub-drill.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="gbadge gb-el">小学生</span></div>
+          <div class="thumb has-img"><span class="temoji">🔢</span><img class="timg" src="thumbs/elem-math-calc-hub.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="gbadge gb-el">小学生</span></div>
           <div class="body">
             <div class="card-title">小学算数 ランダム計算プリント</div>
             <div class="desc">全10種類（たし算・ひき算、九九、百ます計算、わり算、約分・通分など）を、中のボタンで切りかえ</div>
@@ -767,6 +772,28 @@
             <div class="card-title">漢検 漢字テスト（ランダム）</div>
             <div class="desc">問題集の文から、読み10問・書き10問を毎回ランダムに出題／縦書き・範囲と枚数（1〜6枚）を選べる</div>
             <div class="pills"><a href="kanji-kanken5-test.html" class="pill">5級</a><a href="kanji-kanken4-test.html" class="pill">4級</a><a href="kanji-kanken3-test.html" class="pill">3級</a><a href="kanji-kanken-pre2-test.html" class="pill">準2級</a><a href="kanji-kanken2-test.html" class="pill">2級</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sci-top" class="subject" style="padding-bottom:56px;">
+    <div class="subject-head">
+      <h2 style="color: #2F6B45;">🔬 理科</h2>
+      <span class="meta">中学生向け</span>
+    </div>
+    <div class="underline" style="background: #2F6B45;"></div>
+
+    <div id="sci-drill" class="category" style="margin-bottom:8px;">
+      <h3>単元別 ランダム演習</h3>
+      <div class="card-grid">
+        <div class="card material-item" data-grade="2" data-tags="理科 天気 天気とその変化 前線 気団 湿度 圧力 季節風 ランダム 西新宿">
+          <div class="thumb has-img"><span class="temoji">🌦️</span><img class="timg" src="thumbs/g2-sci-weather-random.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="gbadge gb-2">中2</span></div>
+          <div class="body">
+            <div class="card-title">中2理科 天気とその変化 ランダム演習（西新宿）</div>
+            <div class="desc">ワーク単元3（第1〜3章）／レベル・範囲・問題数を選んで毎回ランダムに出題・解答解説つき</div>
+            <div class="pills"><a href="g2-sci-weather-random.html#lv1" class="pill">基礎</a><a href="g2-sci-weather-random.html#lv2" class="pill">標準</a><a href="g2-sci-weather-random.html#lv3" class="pill">応用</a></div>
           </div>
         </div>
       </div>
